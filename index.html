@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HEAR ME OUT CAKE</title>
+  <meta name="claude:search" content="A paper-collage party game where you upload photos of characters or people you secretly like, cut them into paper toppers on wooden skewers, and plant them on a hand-drawn chocolate layer cake. Play alone or host a room where friends join with a six-digit code and reveal their picks in turns. Scrapbook look with gingham, lace, washi tape and stickers; also known as a Hear Me Out cake challenge." />
+  <meta name="description" content="Everyone has a questionable crush. 친구들과 함께 꾸미는 취향 고백 케이크." />
+  <meta property="og:title" content="HEAR ME OUT CAKE" />
+  <meta property="og:description" content="Everyone has a questionable crush." />
+  <meta name="theme-color" content="#F6CFD9" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Gaegu:wght@400;700&family=Rubik+Mono+One&display=swap" />
+  <link rel="preload" href="assets/cake.png" as="image" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ SVG STICKER / ICON SPRITE ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-star" viewBox="0 0 100 100"><path fill="currentColor" d="M50 6c3 0 5 2 6.4 5l9.8 20.4 22.3 3.2c6.6 1 8.5 6.6 3.8 11.2L76 61.6l3.8 22.2c1.2 6.6-3.6 10-9.5 6.9L50 80.2 29.8 90.8c-5.9 3.1-10.7-.3-9.5-6.9L24 61.6 7.7 45.8C3 41.2 4.9 35.6 11.5 34.6l22.3-3.2L43.6 11C45 8 47 6 50 6z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 100 100"><path fill="currentColor" d="M50 88C30 74 6 56 6 33 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 25 0 23-24 41-44 55z"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 100 100"><path fill="currentColor" d="M26 12h48l20 24-44 54L6 36z"/><path fill="#fff" opacity=".45" d="M26 12l10 24h28l10-24-10 24H36zM6 36h88L50 90 36 36"/></symbol>
+      <symbol id="i-flower" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="24" r="20"/><circle cx="75" cy="42" r="20"/><circle cx="66" cy="72" r="20"/><circle cx="34" cy="72" r="20"/><circle cx="25" cy="42" r="20"/></g><circle cx="50" cy="50" r="13" fill="#FBE7A1"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 2c4 26 12 40 48 48-36 8-44 22-48 48-4-26-12-40-48-48C38 42 46 28 50 2z"/></symbol>
+      <symbol id="i-bow" viewBox="0 0 100 100"><path fill="currentColor" d="M50 44C38 26 14 16 8 28s4 34 22 30c8-2 14-6 20-10 6 4 12 8 20 10 18 4 28-18 22-30S62 26 50 44zM44 50l-14 40 12-6 8 8 2-38zm12 0l14 40-12-6-8 8-2-38z"/><circle cx="50" cy="47" r="9" fill="currentColor"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><circle cx="24" cy="74" r="13"/><circle cx="76" cy="74" r="13"/><path d="M33 64L72 10M67 64L28 10"/></g></symbol>
+      <symbol id="i-crown" viewBox="0 0 100 100"><path fill="currentColor" d="M10 78l-4-50 24 20 20-34 20 34 24-20-4 50z"/><rect x="10" y="80" width="80" height="10" rx="3" fill="currentColor"/></symbol>
+      <symbol id="i-sound-on" viewBox="0 0 100 100"><path fill="currentColor" d="M12 38h18l24-20v64L30 62H12z"/><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M66 36c6 8 6 20 0 28M76 26c12 14 12 34 0 48"/></symbol>
+      <symbol id="i-sound-off" viewBox="0 0 100 100"><path fill="currentColor" d="M12 38h18l24-20v64L30 62H12z"/><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M66 38l22 24M88 38L66 62"/></symbol>
+      <symbol id="i-envelope" viewBox="0 0 100 100"><rect x="6" y="22" width="88" height="60" rx="4" fill="currentColor"/><path d="M6 26l44 32 44-32" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" d="M50 16v68M16 50h68"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- page background (pattern changes per screen) -->
+  <div id="page-bg" aria-hidden="true"></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <button class="logo-mini hidden" id="btn-home" title="처음으로" aria-label="처음으로">
+      <span class="logo-cut">HMO</span><span class="logo-cut alt">CAKE</span>
+    </button>
+    <div class="topbar-right">
+      <span class="fb-chip" id="fb-chip" title="P2P 연결 안내">…</span>
+      <button class="sound-toggle paper" id="btn-sound" aria-pressed="true" title="사운드 켜기/끄기">
+        <svg class="ico"><use href="#i-sound-on"/></svg><span>SOUND ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ================= COVER ================= -->
+    <section class="screen is-active" id="screen-cover" data-bg="cover">
+      <div class="cover">
+        <div class="cover-card paper" data-cut="soft" style="--pc: var(--cream)">
+          <div class="lace lace-top" aria-hidden="true"></div>
+          <div class="stitch" aria-hidden="true"></div>
+          <p class="invite-line">you're invited to a<span class="scribble"></span></p>
+          <h1 class="ransom" id="cover-title" data-text="HEAR ME OUT|CAKE" aria-label="HEAR ME OUT CAKE">HEAR ME OUT CAKE</h1>
+          <p class="subcopy">Everyone has a questionable crush.</p>
+          <p class="cover-desc">좋아한다고 말하기 조금 애매한 그 사람(또는 캐릭터)을<br />케이크 위에 꽂고, 친구들에게 <b>"일단 내 말 좀 들어봐…"</b></p>
+
+          <nav class="menu" aria-label="메인 메뉴">
+            <button class="menu-ticket paper" data-cut="ticket" id="btn-solo" style="--pc:#F7C6D2; --pp: var(--pat-dots-white); --ps: 22px 22px">
+              <span class="tape tape-mint" aria-hidden="true"></span>
+              <span class="no">no.1</span>
+              <span class="ticket-title">MAKE MY CAKE</span>
+              <span class="ticket-sub">혼자서 내 취향 케이크 만들기</span>
+              <svg class="stk" style="--c:#F2CC5B"><use href="#i-star"/></svg>
+            </button>
+            <button class="menu-ticket paper" data-cut="ticket" id="btn-host" style="--pc:#BFE6D6; --pp: var(--pat-stripes-mint); --ps: 26px 26px">
+              <span class="tape tape-pink" aria-hidden="true"></span>
+              <span class="no">no.2</span>
+              <span class="ticket-title">HOST A PARTY</span>
+              <span class="ticket-sub">친구들과 꾸밀 방 만들기</span>
+              <svg class="stk" style="--c:#E8768F"><use href="#i-heart"/></svg>
+            </button>
+            <button class="menu-ticket paper" data-cut="ticket" id="btn-join" style="--pc:#DCCCF0; --pp: var(--pat-gingham-lav); --ps: 24px 24px">
+              <span class="tape tape-butter" aria-hidden="true"></span>
+              <span class="no">no.3</span>
+              <span class="ticket-title">JOIN A PARTY</span>
+              <span class="ticket-sub">초대 코드로 입장하기</span>
+              <svg class="stk" style="--c:#7FCFB4"><use href="#i-gem"/></svg>
+            </button>
+          </nav>
+
+          <div class="resume-notes" id="resume-notes"></div>
+          <div class="lace lace-bottom" aria-hidden="true"></div>
+        </div>
+
+        <div class="cover-art">
+          <div class="cover-stage-wrap paper" data-cut="soft">
+            <span class="tape tape-lav" aria-hidden="true"></span>
+            <div class="stage stage-readonly" id="cover-stage"></div>
+            <span class="polaroid-cap">my questionable crushes ♡</span>
+          </div>
+          <span class="label-note" style="--r:-4deg; left:4%; top:14%">1. questionable</span>
+          <span class="label-note" style="--r:3deg; right:2%; top:30%">2. crush</span>
+          <span class="label-note" style="--r:-2deg; left:8%; bottom:12%">3. cake ♡</span>
+          <svg class="stk deco" style="--c:#E8768F; left:2%; top:40%; --s:44px; --r:-14deg"><use href="#i-heart"/></svg>
+          <svg class="stk deco" style="--c:#F2CC5B; right:6%; top:6%; --s:52px; --r:12deg"><use href="#i-star"/></svg>
+          <svg class="stk deco" style="--c:#9B84C9; right:3%; bottom:22%; --s:40px; --r:-8deg"><use href="#i-gem"/></svg>
+          <svg class="stk deco" style="--c:#7FCFB4; left:14%; top:4%; --s:34px; --r:20deg"><use href="#i-sparkle"/></svg>
+        </div>
+      </div>
+      <footer class="cover-foot">
+        <span class="date-stamp" id="cover-date">'26 12 22</span>
+        <span class="tiny-credit">@hearmeoutcake · paper scrapbook edition</span>
+      </footer>
+    </section>
+
+    <!-- ================= HOST SETUP ================= -->
+    <section class="screen" id="screen-host" data-bg="mint">
+      <div class="form-sheet paper" data-cut="soft" style="--pc: var(--cream)">
+        <span class="tape tape-pink tl" aria-hidden="true"></span>
+        <span class="tape tape-mint tr" aria-hidden="true"></span>
+        <h2 class="ransom small" data-text="HOST A PARTY">HOST A PARTY</h2>
+        <p class="hand-note">파티 초대장을 채워줘 ✂</p>
+        <form id="host-form" class="rsvp" autocomplete="off">
+          <label class="field"><span class="lab">PARTY NAME · 방 이름</span>
+            <input name="roomName" maxlength="28" required placeholder="ex) 우리들의 은밀한 취향" /></label>
+          <label class="field"><span class="lab">HOST · 방장 닉네임</span>
+            <input name="nickname" maxlength="14" required placeholder="ex) Hain" /></label>
+
+          <div class="field"><span class="lab">CAKE · 케이크 디자인</span>
+            <div class="swatches" data-swatch="cake" id="host-cake"></div></div>
+          <div class="field"><span class="lab">STAND · 케이크 받침</span>
+            <div class="swatches" data-swatch="stand" id="host-stand"></div></div>
+          <div class="field"><span class="lab">BACKGROUND · 배경</span>
+            <div class="swatches" data-swatch="bg" id="host-bg"></div></div>
+
+          <div class="field-row">
+            <label class="field"><span class="lab">MAX GUESTS · 최대 인원 (나 포함 6명까지)</span>
+              <span class="stepper"><button type="button" data-step="-1" data-for="maxPlayers">−</button><input name="maxPlayers" type="number" min="2" max="6" value="6" /><button type="button" data-step="1" data-for="maxPlayers">+</button></span></label>
+            <label class="field" id="field-max-toppers"><span class="lab">TOPPERS · 1인당 토퍼</span>
+              <span class="stepper"><button type="button" data-step="-1" data-for="maxToppers">−</button><input name="maxToppers" type="number" min="1" max="10" value="3" /><button type="button" data-step="1" data-for="maxToppers">+</button></span></label>
+          </div>
+
+          <div class="field"><span class="lab">MODE · 게임 모드</span>
+            <div class="mode-pick">
+              <label class="mode-card paper" data-cut="ticket" style="--pc:#FBE7A1"><input type="radio" name="mode" value="free" checked />
+                <b>FREE MODE</b><small>다 같이 자유롭게 꽂기</small></label>
+              <label class="mode-card paper" data-cut="ticket" style="--pc:#F7C6D2"><input type="radio" name="mode" value="party" />
+                <b>PARTY MODE</b><small>한 명씩 차례로 취향 공개</small></label>
+            </div>
+          </div>
+          <label class="field hidden" id="field-rounds"><span class="lab">ROUNDS · 라운드 수 (1인당 공개 횟수)</span>
+            <span class="stepper"><button type="button" data-step="-1" data-for="rounds">−</button><input name="rounds" type="number" min="1" max="5" value="2" /><button type="button" data-step="1" data-for="rounds">+</button></span></label>
+
+          <div class="form-actions">
+            <button type="button" class="btn paper ghost" data-cut="btn" data-go="cover" style="--pc:#fff">← BACK</button>
+            <button type="submit" class="btn paper big" data-cut="btn" style="--pc: var(--berry)">CREATE PARTY ★</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= JOIN ================= -->
+    <section class="screen" id="screen-join" data-bg="lav">
+      <div class="form-sheet paper narrow" data-cut="soft" style="--pc: var(--cream)">
+        <span class="tape tape-butter tl" aria-hidden="true"></span>
+        <h2 class="ransom small" data-text="JOIN A PARTY">JOIN A PARTY</h2>
+        <p class="hand-note">친구에게 받은 6자리 코드를 넣어줘</p>
+        <form id="join-form" class="rsvp" autocomplete="off">
+          <div class="code-boxes" id="code-boxes">
+            <input inputmode="text" maxlength="1" aria-label="코드 1" /><input maxlength="1" aria-label="코드 2" /><input maxlength="1" aria-label="코드 3" /><input maxlength="1" aria-label="코드 4" /><input maxlength="1" aria-label="코드 5" /><input maxlength="1" aria-label="코드 6" />
+          </div>
+          <label class="field"><span class="lab">NICKNAME · 닉네임</span>
+            <input name="nickname" maxlength="14" required placeholder="ex) Hain" /></label>
+          <p class="form-msg" id="join-msg" role="alert"></p>
+          <div class="form-actions">
+            <button type="button" class="btn paper ghost" data-cut="btn" data-go="cover" style="--pc:#fff">← BACK</button>
+            <button type="submit" class="btn paper big" data-cut="btn" style="--pc: var(--lavender)">LET ME IN ♡</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= EDITOR ================= -->
+    <section class="screen" id="screen-editor" data-bg="editor">
+      <div class="editor">
+        <div class="editor-main">
+          <div class="room-strip">
+            <span class="room-name paper" data-cut="tag" style="--pc:#fff" id="room-name">MY CAKE</span>
+            <button class="code-stamp hidden" id="btn-code" title="초대하기">CODE <b id="room-code">------</b></button>
+            <span class="mode-badge hidden" id="mode-badge">FREE</span>
+            <span class="online-count hidden" id="online-count">♥ 1 online</span>
+          </div>
+
+          <div class="net-banner hidden" id="net-banner" role="status" aria-live="polite"></div>
+          <div class="turn-banner hidden" id="turn-banner" role="status"></div>
+
+          <div class="stage-frame paper" data-cut="soft" style="--pc:#FFFDF6">
+            <span class="tape tape-pink tl" aria-hidden="true"></span>
+            <span class="tape tape-mint tr" aria-hidden="true"></span>
+            <div class="stage" id="stage"></div>
+            <div class="envelope-zone hidden" id="envelope-zone">
+              <div class="envelope" id="envelope">
+                <div class="env-back"></div>
+                <div class="env-card" id="env-card"><img alt="" id="env-preview" /></div>
+                <div class="env-front"></div>
+                <div class="env-flap"></div>
+                <div class="env-seal"><svg><use href="#i-heart"/></svg></div>
+                <span class="env-name" id="env-name"></span>
+              </div>
+              <p class="env-caption" id="env-caption"></p>
+              <button class="btn paper big stamp-btn hidden" data-cut="btn" id="btn-reveal" style="--pc: var(--berry)">HEAR ME OUT!</button>
+            </div>
+            <span class="date-stamp on-stage" id="stage-date"></span>
+          </div>
+
+          <div class="main-actions">
+            <button class="btn paper big add-btn" data-cut="btn" id="btn-add" style="--pc: var(--berry); --pp: var(--pat-dots-white); --ps: 20px 20px">
+              <svg class="ico"><use href="#i-plus"/></svg> ADD MY CRUSH
+            </button>
+            <button class="btn paper" data-cut="btn" id="btn-finish" style="--pc: var(--butter)">FINISH THE CAKE ★</button>
+          </div>
+        </div>
+
+        <aside class="editor-panel paper" data-cut="soft" style="--pc: var(--cream)">
+          <nav class="tabs" role="tablist">
+            <button class="tab is-on" data-tab="topper" role="tab">TOPPER</button>
+            <button class="tab" data-tab="cake" role="tab">CAKE</button>
+            <button class="tab hidden" data-tab="party" role="tab" id="tab-party">PARTY</button>
+            <button class="tab" data-tab="save" role="tab">SAVE</button>
+          </nav>
+
+          <div class="tab-body is-on" data-body="topper">
+            <div class="empty-hint" id="topper-empty">
+              <svg class="ico big"><use href="#i-scissors"/></svg>
+              <p>케이크 위 토퍼를 톡 눌러서 골라줘.<br/>드래그하면 꽂는 위치가 바뀌어!</p>
+            </div>
+            <div class="topper-controls hidden" id="topper-controls">
+              <div class="sel-head">
+                <img id="sel-thumb" alt="" />
+                <div><b id="sel-name">-</b><small id="sel-by">-</small></div>
+              </div>
+              <label class="slider"><span>SIZE 크기</span><input type="range" id="ctl-scale" min="0.5" max="1.8" step="0.01" /></label>
+              <label class="slider"><span>ROTATE 회전</span><input type="range" id="ctl-angle" min="-45" max="45" step="0.5" /></label>
+              <label class="slider"><span>STICK 꼬치 길이</span><input type="range" id="ctl-stick" min="40" max="460" step="1" /></label>
+              <div class="ctl-row">
+                <button class="btn paper small" data-cut="btn" id="ctl-front" style="--pc:#fff">앞으로 ▲</button>
+                <button class="btn paper small" data-cut="btn" id="ctl-back" style="--pc:#fff">뒤로 ▼</button>
+              </div>
+              <div class="ctl-row">
+                <button class="btn paper small" data-cut="btn" id="ctl-memo" style="--pc: var(--butter)">메모 보기</button>
+                <button class="btn paper small danger" data-cut="btn" id="ctl-delete" style="--pc:#F4B8B0">삭제 ✕</button>
+              </div>
+              <p class="perm-note hidden" id="perm-note">다른 친구의 토퍼는 볼 수만 있어요 (반응은 남길 수 있어!)</p>
+            </div>
+          </div>
+
+          <div class="tab-body" data-body="cake">
+            <p class="perm-note hidden" id="cake-perm">케이크 디자인은 방장만 바꿀 수 있어요.</p>
+            <div class="field"><span class="lab">CAKE · 케이크 디자인</span><div class="swatches" data-swatch="cake" id="ed-cake"></div></div>
+            <div class="field"><span class="lab">STAND · 받침</span><div class="swatches" data-swatch="stand" id="ed-stand"></div></div>
+            <div class="field"><span class="lab">BACKGROUND · 배경 패턴</span><div class="swatches" data-swatch="bg" id="ed-bg"></div></div>
+            <button class="btn paper small danger" data-cut="btn" id="btn-reset" style="--pc:#F4B8B0">전체 초기화</button>
+          </div>
+
+          <div class="tab-body" data-body="party">
+            <div class="invite-box">
+              <button class="btn paper" data-cut="btn" id="btn-invite" style="--pc: var(--mint)">친구 초대하기 · QR</button>
+            </div>
+            <div class="game-box" id="game-box"></div>
+            <h4 class="mini-h">GUESTS <span id="guest-count"></span></h4>
+            <ul class="guest-list" id="guest-list"></ul>
+            <button class="btn paper small ghost" data-cut="btn" id="btn-leave" style="--pc:#fff">파티 나가기</button>
+          </div>
+
+          <div class="tab-body" data-body="save">
+            <p class="hand-note small">저장 이미지에는 편집 버튼이 들어가지 않아요.</p>
+            <div class="save-grid">
+              <button class="btn paper" data-cut="btn" data-export="bg" style="--pc:#fff">케이크 + 배경 PNG</button>
+              <button class="btn paper" data-cut="btn" data-export="transparent" style="--pc:#fff">투명 배경 PNG</button>
+              <button class="btn paper" data-cut="btn" data-export="story" style="--pc: var(--lavender)">스토리 1080×1920</button>
+              <button class="btn paper" data-cut="btn" data-export="feed" style="--pc: var(--mint)">피드 1080×1350</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= FINISH ================= -->
+    <section class="screen" id="screen-finish" data-bg="finish">
+      <div class="finish">
+        <div class="finish-photo paper" data-cut="soft" style="--pc:#2E2622">
+          <div class="stage stage-readonly" id="finish-stage"></div>
+          <span class="date-stamp on-photo" id="finish-date"></span>
+          <span class="tape tape-pink tl" aria-hidden="true"></span>
+          <span class="tape tape-butter br" aria-hidden="true"></span>
+        </div>
+        <div class="finish-info paper" data-cut="soft" style="--pc:#FFFDF6; --pp: var(--pat-lines); --ps: 100% 34px">
+          <span class="view-stamp hidden" id="view-stamp">VIEW ONLY · 감상 모드</span>
+          <h2 class="ransom small" id="finish-title" data-text="OUR HMO CAKE">OUR HMO CAKE</h2>
+          <p class="finish-party" id="finish-party"></p>
+          <dl class="finish-stats">
+            <dt>BAKERS</dt><dd id="fin-bakers"></dd>
+            <dt>TOPPERS</dt><dd id="fin-count"></dd>
+            <dt>DATE</dt><dd id="fin-date"></dd>
+            <dt>MOST REACTED</dt><dd id="fin-top"></dd>
+          </dl>
+          <svg class="stk deco" style="--c:#E8768F; right:16px; top:-18px; --s:46px; --r:12deg"><use href="#i-heart"/></svg>
+          <svg class="stk deco" style="--c:#F2CC5B; left:-14px; bottom:30px; --s:40px; --r:-10deg"><use href="#i-star"/></svg>
+        </div>
+        <div class="finish-actions">
+          <button class="btn paper" data-cut="btn" data-export="bg" style="--pc:#fff">케이크 + 배경 저장</button>
+          <button class="btn paper" data-cut="btn" data-export="transparent" style="--pc:#fff">투명 배경 PNG</button>
+          <button class="btn paper" data-cut="btn" data-export="story" style="--pc: var(--lavender)">인스타 스토리 1080×1920</button>
+          <button class="btn paper" data-cut="btn" data-export="feed" style="--pc: var(--mint)">인스타 피드 1080×1350</button>
+          <button class="btn paper" data-cut="btn" id="btn-share-link" style="--pc: var(--butter)">감상 링크 복사 🔗</button>
+          <button class="btn paper" data-cut="btn" id="btn-back-edit" style="--pc:#fff">← 다시 꾸미기</button>
+          <button class="btn paper big" data-cut="btn" id="btn-new-cake" style="--pc: var(--berry)">새 케이크 만들기 ★</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ MODALS ============ -->
+  <div class="modal hidden" id="modal-add" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="modal-sheet paper wide" data-cut="soft" style="--pc: var(--cream)">
+      <button class="x-btn" data-close aria-label="닫기">✕</button>
+      <span class="tape tape-mint tl" aria-hidden="true"></span>
+      <h3 class="ransom small" id="add-title" data-text="CONFESS YOUR CRUSH">CONFESS YOUR CRUSH</h3>
+      <div class="add-grid">
+        <div class="add-left">
+          <div class="src-tabs">
+            <button class="src-tab is-on" data-src="file">UPLOAD</button>
+            <button class="src-tab" data-src="url">URL</button>
+            <button class="src-tab" data-src="paste">PASTE</button>
+          </div>
+          <div class="src-body" data-srcbody="file">
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="file-input" accept="image/*" hidden />
+              <svg class="ico big"><use href="#i-scissors"/></svg>
+              <span>사진을 끌어다 놓거나<br/><b>여기를 눌러 고르기</b></span>
+              <small>JPG · PNG · WEBP · 투명 PNG OK</small>
+            </label>
+          </div>
+          <div class="src-body hidden" data-srcbody="url">
+            <div class="url-row"><input type="url" id="url-input" placeholder="https://...이미지 주소" /><button class="btn paper small" data-cut="btn" id="btn-url" style="--pc: var(--mint)">불러오기</button></div>
+            <p class="hint">일부 사이트는 이미지 가져가기를 막아둬서(CORS) 안 될 수 있어요. 그럴 땐 이미지를 저장한 뒤 UPLOAD로 올려줘!</p>
+          </div>
+          <div class="src-body hidden" data-srcbody="paste">
+            <button class="dropzone as-btn" id="btn-paste"><svg class="ico big"><use href="#i-sparkle"/></svg><span>클립보드 이미지 붙여넣기<br/><b>또는 Ctrl/⌘ + V</b></span></button>
+          </div>
+
+          <div class="preview-box hidden" id="preview-box">
+            <div class="preview-canvas" id="preview-canvas"></div>
+            <div class="bg-opts" id="bg-opts">
+              <button class="chip" data-bgopt="ai">✂ AI 배경 지우기</button>
+              <button class="chip" data-bgopt="simple">단색 배경 지우기</button>
+              <button class="chip" data-bgopt="original">원본 그대로</button>
+              <button class="chip hidden" data-bgopt="alpha">투명 PNG 그대로</button>
+            </div>
+            <p class="proc-msg" id="proc-msg"></p>
+            <button class="link-btn" id="btn-change-photo">다른 사진 고르기</button>
+          </div>
+        </div>
+        <form class="add-right rsvp" id="add-form" autocomplete="off">
+          <label class="field"><span class="lab">CHARACTER · 캐릭터/인물 이름 *</span><input name="character" maxlength="30" required placeholder="ex) Nick Wilde" /></label>
+          <label class="field"><span class="lab">FROM · 작품명/출처</span><input name="from" maxlength="40" placeholder="ex) Zootopia" /></label>
+          <label class="field"><span class="lab">ADDED BY · 등록한 사람</span><input name="addedBy" maxlength="14" placeholder="닉네임" /></label>
+          <label class="field"><span class="lab">REASON · 좋아하는 이유</span><textarea name="reason" maxlength="140" rows="3" placeholder="일단 내 말을 들어봐..."></textarea></label>
+          <label class="field"><span class="lab">ONE-LINER · 한마디 (선택)</span><input name="quote" maxlength="40" placeholder="ex) 여우인데 어떡해" /></label>
+          <p class="form-msg" id="add-msg" role="alert"></p>
+          <button type="submit" class="btn paper big stamp-btn" data-cut="btn" id="btn-hmo" style="--pc: var(--berry)">HEAR ME OUT!</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-invite" role="dialog" aria-modal="true">
+    <div class="modal-sheet paper" data-cut="soft" style="--pc: var(--cream)">
+      <button class="x-btn" data-close aria-label="닫기">✕</button>
+      <span class="tape tape-pink tl" aria-hidden="true"></span>
+      <h3 class="ransom small" data-text="INVITE FRIENDS">INVITE FRIENDS</h3>
+      <div class="invite-grid">
+        <div class="qr-wrap paper" data-cut="soft" style="--pc:#fff"><canvas id="qr-canvas" width="240" height="240"></canvas></div>
+        <div class="invite-info">
+          <span class="lab">ENTRY CODE · 입장 코드</span>
+          <div class="big-code" id="invite-code">------</div>
+          <span class="lab">INVITE LINK · 초대 링크</span>
+          <input class="link-field" id="invite-link" readonly />
+          <div class="ctl-row">
+            <button class="btn paper small" data-cut="btn" id="btn-copy-link" style="--pc: var(--mint)">링크 복사</button>
+            <button class="btn paper small" data-cut="btn" id="btn-copy-code" style="--pc: var(--butter)">코드 복사</button>
+            <button class="btn paper small" data-cut="btn" id="btn-native-share" style="--pc: var(--lavender)">공유</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-confirm" role="alertdialog" aria-modal="true">
+    <div class="modal-sheet paper narrow" data-cut="soft" style="--pc: var(--butter-light)">
+      <h3 class="confirm-title" id="confirm-title">정말?</h3>
+      <p class="confirm-text" id="confirm-text"></p>
+      <div class="form-actions">
+        <button class="btn paper ghost" data-cut="btn" id="confirm-no" style="--pc:#fff">아니</button>
+        <button class="btn paper" data-cut="btn" id="confirm-yes" style="--pc: var(--berry)">응, 할래</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-setup" role="dialog" aria-modal="true">
+    <div class="modal-sheet paper" data-cut="soft" style="--pc: var(--cream)">
+      <button class="x-btn" data-close aria-label="닫기">✕</button>
+      <h3 class="ransom small" data-text="HOW IT CONNECTS">HOW IT CONNECTS</h3>
+      <div class="setup-text" id="setup-text"></div>
+    </div>
+  </div>
+
+  <!-- memo note (HEAR ME OUT! card) -->
+  <div class="memo-layer hidden" id="memo-layer">
+    <article class="memo" id="memo">
+      <span class="tape tape-pink" aria-hidden="true"></span>
+      <button class="x-btn" id="memo-close" aria-label="닫기">✕</button>
+      <h4 class="memo-head">HEAR ME OUT!</h4>
+      <div class="memo-photo"><img id="memo-img" alt="" /></div>
+      <dl class="memo-lines">
+        <dt>Character:</dt><dd id="memo-character"></dd>
+        <dt>From:</dt><dd id="memo-from"></dd>
+        <dt>Added by:</dt><dd id="memo-by"></dd>
+        <dt>Reason:</dt><dd id="memo-reason"></dd>
+      </dl>
+      <p class="memo-quote" id="memo-quote"></p>
+      <div class="reactions hidden" id="memo-reactions"></div>
+    </article>
+  </div>
+
+  <div class="toast-zone" id="toast-zone" aria-live="polite"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="loading-veil hidden" id="loading-veil"><div class="loading-paper paper" data-cut="soft" style="--pc: var(--cream)"><svg class="ico big spin-snip"><use href="#i-scissors"/></svg><span id="loading-text">잠깐만…</span></div></div>
+
+  <!-- PeerJS (WebRTC P2P) from CDN; script.js falls back to assets/vendor/peerjs.min.js if the CDN is blocked -->
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
